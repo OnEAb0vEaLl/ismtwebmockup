@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISMT College — British Degrees, Delivered in Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #16213E;
+    --navy-deep: #0D1526;
+    --gold: #C9A227;
+    --gold-soft: #E4C765;
+    --teal: #2E7D6B;
+    --paper: #F6F4EE;
+    --paper-warm: #EFEBDF;
+    --ink: #22262F;
+    --muted: #5B5F6B;
+    --line: rgba(22,33,62,0.14);
+    --white: #FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--gold-soft); color:var(--navy-deep); }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--navy);
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.04em;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--teal);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--teal);
+    display:inline-block;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  section{ position:relative; }
+  img{max-width:100%; display:block;}
+
+  /* ===== Utility button ===== */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 26px;
+    font-family:'Inter'; font-weight:600; font-size:14.5px;
+    border-radius:2px;
+    border:1px solid var(--navy);
+    cursor:pointer;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--navy); color:var(--paper); }
+  .btn-primary:hover{ background:var(--navy-deep); }
+  .btn-ghost{ background:transparent; color:var(--navy); border-color:var(--line); }
+  .btn-ghost:hover{ border-color:var(--navy); }
+  .btn-gold{ background:var(--gold); color:var(--navy-deep); border-color:var(--gold);}
+  .btn-gold:hover{ background:var(--gold-soft); }
+
+  /* ===== Top utility bar ===== */
+  .utility-bar{
+    background:var(--navy-deep);
+    color:rgba(246,244,238,0.75);
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    padding:9px 0;
+  }
+  .utility-bar .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .utility-bar a:hover{ color:var(--gold-soft); }
+  .utility-bar .campuses{ display:flex; gap:18px; }
+
+  /* ===== Nav ===== */
+  header.main-nav{
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:100;
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{
+    width:44px; height:44px;
+    border:1.5px solid var(--navy);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces'; font-weight:700; font-size:16px;
+    color:var(--navy); position:relative;
+    flex-shrink:0;
+  }
+  .brand-mark::after{
+    content:"";
+    position:absolute; inset:4px;
+    border:1px solid var(--gold);
+  }
+  .brand-text .name{ font-family:'Fraunces'; font-weight:600; font-size:18px; line-height:1.1; color:var(--navy);}
+  .brand-text .sub{ font-family:'JetBrains Mono'; font-size:10px; letter-spacing:0.1em; color:var(--muted); text-transform:uppercase; margin-top:3px;}
+
+  nav.links{ display:flex; gap:30px; align-items:center; }
+  nav.links a{ font-size:14.5px; font-weight:500; color:var(--ink); position:relative; padding:4px 0;}
+  nav.links a:hover{ color:var(--teal); }
+  .nav-cta{ display:flex; align-items:center; gap:14px; }
+  .burger{ display:none; }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:76px 0 90px;
+    position:relative;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(201,162,39,0.10), transparent 60%),
+      var(--paper);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:center;
+  }
+  .hero-eyebrow{ margin-bottom:22px; }
+  .hero h1{
+    font-size:clamp(38px, 4.6vw, 60px);
+    line-height:1.03;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--teal);
+  }
+  .hero p.lede{
+    font-size:17.5px;
+    line-height:1.65;
+    color:var(--muted);
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{ display:flex; gap:14px; margin-bottom:44px; flex-wrap:wrap;}
+  .hero-facts{
+    display:flex; gap:0;
+    border-top:1px solid var(--line);
+    padding-top:22px;
+  }
+  .hero-facts .fact{
+    flex:1;
+    padding-right:24px;
+    border-right:1px solid var(--line);
+  }
+  .hero-facts .fact:last-child{ border-right:none; }
+  .hero-facts .num{
+    font-family:'Fraunces'; font-weight:600; font-size:28px; color:var(--navy);
+  }
+  .hero-facts .label{
+    font-family:'JetBrains Mono'; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-top:4px;
+  }
+
+  /* Transcript card — signature element */
+  .transcript{
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 30px 60px -30px rgba(13,21,38,0.35);
+    position:relative;
+  }
+  .transcript::before{
+    content:"";
+    position:absolute; top:14px; left:14px; right:-14px; bottom:-14px;
+    border:1px solid var(--navy);
+    z-index:-1;
+  }
+  .transcript-head{
+    background:var(--navy);
+    color:var(--paper);
+    padding:22px 26px;
+    display:flex; justify-content:space-between; align-items:flex-start;
+  }
+  .transcript-head .th-title{ font-family:'Fraunces'; font-size:17px; font-weight:600;}
+  .transcript-head .th-sub{ font-family:'JetBrains Mono'; font-size:10px; opacity:.65; margin-top:5px; letter-spacing:0.05em;}
+  .transcript-seal{
+    width:38px; height:38px; border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono'; font-size:9px; color:var(--gold-soft);
+    text-align:center; line-height:1.1;
+    flex-shrink:0;
+  }
+  .transcript-body{ padding:22px 26px 8px; }
+  .t-row{
+    display:grid;
+    grid-template-columns:52px 1fr 60px 46px;
+    gap:10px;
+    align-items:center;
+    padding:13px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .t-row:last-child{ border-bottom:none; }
+  .t-code{ font-family:'JetBrains Mono'; font-size:11px; color:var(--teal); font-weight:600;}
+  .t-name{ font-size:13.5px; font-weight:500; color:var(--ink); }
+  .t-credit{ font-family:'JetBrains Mono'; font-size:11px; color:var(--muted); text-align:right;}
+  .t-grade{
+    font-family:'JetBrains Mono'; font-size:12px; font-weight:700; color:var(--navy);
+    background:var(--paper-warm);
+    text-align:center; padding:3px 0; border-radius:2px;
+  }
+  .transcript-foot{
+    padding:16px 26px 22px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--line);
+    margin-top:6px;
+  }
+  .transcript-foot .awarding{ font-family:'JetBrains Mono'; font-size:10px; color:var(--muted); }
+  .transcript-foot .awarding strong{ color:var(--navy); display:block; font-family:'Fraunces'; font-size:13.5px; font-weight:600; margin-top:2px;}
+  .stamp{
+    font-family:'JetBrains Mono'; font-size:10px; color:var(--gold); border:1px solid var(--gold);
+    padding:5px 10px; transform:rotate(-4deg); letter-spacing:0.08em;
+  }
+
+  /* ===== marquee strip ===== */
+  .marquee-strip{
+    background:var(--navy);
+    color:var(--paper);
+    padding:14px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .marquee-track{
+    display:inline-flex;
+    gap:48px;
+    animation:scroll 28s linear infinite;
+  }
+  .marquee-strip:hover .marquee-track{ animation-play-state:paused; }
+  .marquee-track span{
+    font-family:'JetBrains Mono'; font-size:12.5px; letter-spacing:0.06em;
+    display:inline-flex; align-items:center; gap:14px;
+  }
+  .marquee-track span::after{ content:"◆"; color:var(--gold); font-size:9px; margin-left:14px;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ===== Section heading pattern ===== */
+  .sec-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:48px; gap:24px; flex-wrap:wrap;
+  }
+  .sec-head h2{ font-size:clamp(28px,3vw,38px); max-width:600px; }
+  .sec-head p{ color:var(--muted); font-size:15px; max-width:340px; line-height:1.6; }
+
+  /* ===== Programmes (catalog) ===== */
+  .programmes{ padding:110px 0 100px; }
+  .catalog{
+    border-top:1px solid var(--navy);
+  }
+  .cat-row{
+    display:grid;
+    grid-template-columns:90px 1fr 200px 140px 40px;
+    gap:20px;
+    align-items:center;
+    padding:24px 0;
+    border-bottom:1px solid var(--line);
+    transition:background .2s ease;
+  }
+  .cat-row:hover{ background:rgba(46,125,107,0.05); }
+  .cat-row .c-code{ font-family:'JetBrains Mono'; font-size:12px; color:var(--teal); font-weight:600;}
+  .cat-row .c-name{ font-family:'Fraunces'; font-size:19px; font-weight:600; color:var(--navy); }
+  .cat-row .c-name .tag{
+    font-family:'Inter'; font-size:11.5px; font-weight:500; color:var(--muted);
+    display:block; margin-top:4px;
+  }
+  .cat-row .c-level{
+    font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);
+  }
+  .cat-row .c-awarding{ font-size:12.5px; color:var(--ink); font-weight:500; }
+  .cat-row .c-arrow{ text-align:right; color:var(--navy); font-size:18px; transition:transform .2s ease; }
+  .cat-row:hover .c-arrow{ transform:translateX(6px); }
+  .cat-group-label{
+    font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--gold); font-weight:600; padding:26px 0 6px;
+  }
+
+  /* ===== About / Why ISMT ===== */
+  .about{ background:var(--navy); color:var(--paper); padding:110px 0; }
+  .about .eyebrow{ color:var(--gold-soft); }
+  .about .eyebrow::before{ background:var(--gold-soft); }
+  .about h2{ color:var(--paper); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:70px;
+    margin-top:50px;
+  }
+  .about-lede p{ color:rgba(246,244,238,0.75); line-height:1.75; font-size:16px; margin-bottom:20px;}
+  .why-list{ display:grid; gap:0; }
+  .why-item{
+    display:grid; grid-template-columns:50px 1fr; gap:18px;
+    padding:24px 0; border-bottom:1px solid rgba(246,244,238,0.15);
+  }
+  .why-item:first-child{ border-top:1px solid rgba(246,244,238,0.15); }
+  .why-num{ font-family:'JetBrains Mono'; color:var(--gold-soft); font-size:13px; padding-top:3px;}
+  .why-item h4{ color:var(--paper); font-size:17px; margin-bottom:6px; }
+  .why-item p{ color:rgba(246,244,238,0.65); font-size:14px; line-height:1.6; }
+
+  /* ===== Awarding bodies ===== */
+  .partners{ padding:110px 0; }
+  .partner-cards{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:50px;}
+  .partner-card{
+    border:1px solid var(--line);
+    background:var(--white);
+    padding:38px;
+    position:relative;
+  }
+  .partner-card .seal{
+    width:56px; height:56px; border-radius:50%;
+    border:1.5px solid var(--navy);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces'; font-weight:700; font-size:20px; color:var(--navy);
+    margin-bottom:22px;
+  }
+  .partner-card h3{ font-size:22px; margin-bottom:6px;}
+  .partner-card .role{
+    font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--teal); margin-bottom:16px; display:block;
+  }
+  .partner-card p{ color:var(--muted); font-size:14.5px; line-height:1.65; margin-bottom:18px;}
+  .partner-card .link{ font-size:13.5px; font-weight:600; color:var(--navy); border-bottom:1px solid var(--gold); padding-bottom:2px; }
+
+  /* ===== Stats band ===== */
+  .stats-band{
+    background:var(--paper-warm);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:56px 0;
+  }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; }
+  .stat{ padding:0 10px; }
+  .stat .n{ font-family:'Fraunces'; font-size:40px; font-weight:600; color:var(--navy);}
+  .stat .l{ font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-top:6px;}
+
+  /* ===== Testimonials ===== */
+  .testimonials{ padding:110px 0; }
+  .t-scroll{
+    display:flex; gap:24px; overflow-x:auto; padding-bottom:12px; margin-top:50px;
+    scrollbar-width:none;
+  }
+  .t-scroll::-webkit-scrollbar{ display:none; }
+  .t-card{
+    flex:0 0 340px;
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:32px;
+  }
+  .t-quote{ font-family:'Fraunces'; font-size:17px; line-height:1.55; color:var(--ink); margin-bottom:24px; }
+  .t-quote::before{ content:"“"; color:var(--gold); font-size:28px; }
+  .t-person{ display:flex; align-items:center; gap:12px; }
+  .t-avatar{
+    width:40px; height:40px; border-radius:50%;
+    background:var(--navy); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces'; font-weight:600; font-size:14px;
+  }
+  .t-person .p-name{ font-weight:600; font-size:14px; }
+  .t-person .p-role{ font-family:'JetBrains Mono'; font-size:10.5px; color:var(--muted); text-transform:uppercase; }
+
+  /* ===== Placement ===== */
+  .placement{ background:var(--white); padding:90px 0; border-top:1px solid var(--line); }
+  .logo-wall{ display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:44px;}
+  .logo-cell{
+    background:var(--paper);
+    padding:26px 14px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono'; font-size:12px; color:var(--muted);
+    text-align:center; min-height:80px;
+  }
+
+  /* ===== Infrastructure ===== */
+  .infra{ padding:110px 0; }
+  .infra-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:50px; border-top:1px solid var(--navy); border-left:1px solid var(--line);}
+  .infra-card{
+    border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:32px 26px;
+  }
+  .infra-card .i-mark{ font-family:'JetBrains Mono'; font-size:11px; color:var(--gold); margin-bottom:20px;}
+  .infra-card h4{ font-size:16.5px; margin-bottom:10px; }
+  .infra-card p{ font-size:13.5px; color:var(--muted); line-height:1.6; }
+
+  /* ===== Campuses ===== */
+  .campuses-sec{ background:var(--navy-deep); color:var(--paper); padding:100px 0; }
+  .campuses-sec .eyebrow{ color:var(--gold-soft); }
+  .campuses-sec .eyebrow::before{ background:var(--gold-soft); }
+  .campuses-sec h2{ color:var(--paper); margin-bottom:50px; max-width:560px; }
+  .campus-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:rgba(246,244,238,0.12); }
+  .campus-card{ background:var(--navy-deep); padding:28px 22px; }
+  .campus-card .c-city{ font-family:'Fraunces'; font-size:18px; font-weight:600; margin-bottom:10px; }
+  .campus-card .c-detail{ font-family:'JetBrains Mono'; font-size:11px; color:rgba(246,244,238,0.55); line-height:1.8; }
+
+  /* ===== CTA / Newsletter ===== */
+  .cta-band{
+    padding:90px 0;
+    background:
+      radial-gradient(ellipse 700px 400px at 20% 0%, rgba(46,125,107,0.10), transparent 60%),
+      var(--paper);
+    border-top:1px solid var(--line);
+  }
+  .cta-inner{
+    display:flex; justify-content:space-between; align-items:center; gap:40px; flex-wrap:wrap;
+    border:1px solid var(--navy); padding:48px 52px;
+  }
+  .cta-inner h3{ font-size:26px; max-width:420px; }
+  .cta-inner p{ color:var(--muted); margin-top:10px; font-size:14.5px; max-width:400px;}
+  .cta-form{ display:flex; gap:0; flex-shrink:0; }
+  .cta-form input{
+    font-family:'Inter'; font-size:14px; padding:14px 16px; border:1px solid var(--navy); border-right:none;
+    width:240px; background:var(--white); color:var(--ink);
+  }
+  .cta-form input:focus{ outline:2px solid var(--teal); outline-offset:-2px; }
+  .cta-form button{
+    background:var(--navy); color:var(--paper); border:1px solid var(--navy);
+    padding:0 22px; font-family:'Inter'; font-weight:600; font-size:14px; cursor:pointer;
+  }
+  .cta-form button:hover{ background:var(--navy-deep); }
+
+  /* ===== Footer ===== */
+  footer{ background:var(--navy-deep); color:rgba(246,244,238,0.6); padding:70px 0 28px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(246,244,238,0.12);}
+  .footer-brand .name{ font-family:'Fraunces'; font-size:20px; color:var(--paper); font-weight:600; margin-bottom:14px;}
+  .footer-brand p{ font-size:13.5px; line-height:1.7; max-width:280px; }
+  .footer-col h5{
+    font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--gold-soft); margin-bottom:18px; font-weight:600;
+  }
+  .footer-col a{ display:block; font-size:13.5px; margin-bottom:11px; color:rgba(246,244,238,0.65); }
+  .footer-col a:hover{ color:var(--paper); }
+  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:12.5px; flex-wrap:wrap; gap:12px;}
+  .footer-bottom .socials{ display:flex; gap:16px; }
+
+  /* ===== Reveal on scroll ===== */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .marquee-track{ animation:none; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; gap:40px; }
+    .partner-cards{ grid-template-columns:1fr; }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); gap:30px; }
+    .infra-grid{ grid-template-columns:repeat(2,1fr); }
+    .campus-grid{ grid-template-columns:repeat(2,1fr); }
+    .logo-wall{ grid-template-columns:repeat(3,1fr); }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    nav.links{ display:none; }
+    .cat-row{ grid-template-columns:60px 1fr 40px; }
+    .cat-row .c-level, .cat-row .c-awarding{ display:none; }
+    .cta-inner{ flex-direction:column; align-items:flex-start; }
+    .cta-form{ width:100%; }
+    .cta-form input{ width:100%; }
+  }
+  @media (max-width: 620px){
+    .wrap{ padding:0 20px; }
+    .utility-bar .campuses{ display:none; }
+    .hero{ padding:50px 0 60px; }
+    .hero-facts{ flex-wrap:wrap; gap:18px; }
+    .hero-facts .fact{ flex:1 1 40%; border-right:none; padding-right:0; }
+    .footer-grid{ grid-template-columns:1fr; gap:32px; }
+    .campus-grid{ grid-template-columns:1fr; }
+    .logo-wall{ grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Utility bar -->
+<div class="utility-bar">
+  <div class="wrap">
+    <div>Kathmandu · Pokhara · Chitwan · Biratnagar · Butwal — <a href="tel:+97714112122">+977‑1‑4112122</a></div>
+    <div class="campuses">
+      <a href="#programmes">Programmes</a>
+      <a href="#campuses">Campuses</a>
+      <a href="mailto:info@ismt.edu.np">info@ismt.edu.np</a>
+    </div>
+  </div>
+</div>
+
+<!-- Nav -->
+<header class="main-nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <div class="brand-mark">IS</div>
+      <div class="brand-text">
+        <div class="name">ISMT College</div>
+        <div class="sub">Management &amp; Technology</div>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#partners">Partners</a>
+      <a href="#infrastructure">Campus Life</a>
+      <a href="#campuses">Campuses</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#apply">Apply Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="eyebrow hero-eyebrow">UK-Awarded Degrees, Taught in Kathmandu</div>
+      <h1>A British degree,<br>earned <em>without leaving Nepal.</em></h1>
+      <p class="lede">ISMT College delivers Sunderland- and Pearson Edexcel-awarded degrees across management and technology — taught locally, examined internationally, and built for students headed into industry.</p>
+      <div class="hero-ctas">
+        <a href="#apply" class="btn btn-primary">Apply for Admission</a>
+        <a href="#programmes" class="btn btn-ghost">View Programmes ↓</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact">
+          <div class="num">15</div>
+          <div class="label">Years Delivering<br>Higher Education</div>
+        </div>
+        <div class="fact">
+          <div class="num">1,500+</div>
+          <div class="label">Students<br>Currently Enrolled</div>
+        </div>
+        <div class="fact">
+          <div class="num">5</div>
+          <div class="label">Campuses<br>Across Nepal</div>
+        </div>
+        <div class="fact">
+          <div class="num">7</div>
+          <div class="label">Degree<br>Programmes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transcript reveal in">
+      <div class="transcript-head">
+        <div>
+          <div class="th-title">Sample Programme Transcript</div>
+          <div class="th-sub">BSc (HONS) COMPUTER SYSTEMS ENGINEERING</div>
+        </div>
+        <div class="transcript-seal">UK<br>DEG</div>
+      </div>
+      <div class="transcript-body">
+        <div class="t-row">
+          <div class="t-code">CS101</div>
+          <div class="t-name">Programming Fundamentals</div>
+          <div class="t-credit">20 cr</div>
+          <div class="t-grade">DIST</div>
+        </div>
+        <div class="t-row">
+          <div class="t-code">NW204</div>
+          <div class="t-name">Networking &amp; Systems Security</div>
+          <div class="t-credit">20 cr</div>
+          <div class="t-grade">MERIT</div>
+        </div>
+        <div class="t-row">
+          <div class="t-code">BM110</div>
+          <div class="t-name">Business Environment</div>
+          <div class="t-credit">20 cr</div>
+          <div class="t-grade">DIST</div>
+        </div>
+        <div class="t-row">
+          <div class="t-code">CF305</div>
+          <div class="t-name">Cyber Forensics Practice</div>
+          <div class="t-credit">20 cr</div>
+          <div class="t-grade">MERIT</div>
+        </div>
+        <div class="t-row">
+          <div class="t-code">DS220</div>
+          <div class="t-name">Applied Data Structures</div>
+          <div class="t-credit">20 cr</div>
+          <div class="t-grade">DIST</div>
+        </div>
+      </div>
+      <div class="transcript-foot">
+        <div class="awarding">Awarding Partner<strong>University of Sunderland, UK</strong></div>
+        <div class="stamp">CREDIT-BEARING</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>UK-Awarded Degrees</span>
+    <span>Credit Transfer Available</span>
+    <span>Centrally Located Campuses</span>
+    <span>Industry Placement Partners</span>
+    <span>Established 2011</span>
+    <span>UK-Awarded Degrees</span>
+    <span>Credit Transfer Available</span>
+    <span>Centrally Located Campuses</span>
+    <span>Industry Placement Partners</span>
+    <span>Established 2011</span>
+  </div>
+</div>
+
+<!-- PROGRAMMES -->
+<section class="programmes wrap" id="programmes">
+  <div class="sec-head reveal">
+    <h2>Programmes on offer</h2>
+    <p>Undergraduate and postgraduate degrees in management and technology, each awarded by a UK partner institution.</p>
+  </div>
+
+  <div class="catalog reveal">
+    <div class="cat-group-label">Undergraduate</div>
+    <div class="cat-row">
+      <div class="c-code">BSC · IT</div>
+      <div class="c-name">Computer Systems Engineering<span class="tag">Software, networks &amp; systems design</span></div>
+      <div class="c-level">4 Years · Hons</div>
+      <div class="c-awarding">Univ. of Sunderland</div>
+      <div class="c-arrow">→</div>
+    </div>
+    <div class="cat-row">
+      <div class="c-code">BA · BBA</div>
+      <div class="c-name">Business and Management<span class="tag">Strategy, finance &amp; enterprise</span></div>
+      <div class="c-level">4 Years · Hons</div>
+      <div class="c-awarding">Univ. of Sunderland</div>
+      <div class="c-arrow">→</div>
+    </div>
+    <div class="cat-row">
+      <div class="c-code">BSC · BHM</div>
+      <div class="c-name">Tourism &amp; Hospitality Management<span class="tag">International hospitality operations</span></div>
+      <div class="c-level">4 Years · Hons</div>
+      <div class="c-awarding">Univ. of Sunderland</div>
+      <div class="c-arrow">→</div>
+    </div>
+    <div class="cat-row">
+      <div class="c-code">BSC · CSD</div>
+      <div class="c-name">Cyber Security &amp; Digital Forensics<span class="tag">Threat defence &amp; investigation</span></div>
+      <div class="c-level">4 Years · Hons</div>
+      <div class="c-awarding">Univ. of Sunderland</div>
+      <div class="c-arrow">→</div>
+    </div>
+    <div class="cat-row">
+      <div class="c-code">BSC · CS</div>
+      <div class="c-name">Computer Science<span class="tag">Subject to approval</span></div>
+      <div class="c-level">4 Years · Hons</div>
+      <div class="c-awarding">Univ. of Sunderland</div>
+      <div class="c-arrow">→</div>
+    </div>
+    <div class="cat-group-label">Postgraduate</div>
+    <div class="cat-row">
+      <div class="c-code">MBA</div>
+      <div class="c-name">Master of Business Administration<span class="tag">Leadership &amp; applied management</span></div>
+      <div class="c-level">1–2 Years</div>
+      <div class="c-awarding">Pearson Edexcel</div>
+      <div class="c-arrow">→</div>
+    </div>
+    <div class="cat-row">
+      <div class="c-code">MSC · IT</div>
+      <div class="c-name">Computing<span class="tag">Advanced software &amp; data systems</span></div>
+      <div class="c-level">1–2 Years</div>
+      <div class="c-awarding">Pearson Edexcel</div>
+      <div class="c-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal">Since 2011</div>
+    <h2 class="reveal">Built for students who want<br>the world, from Kathmandu.</h2>
+    <div class="about-grid">
+      <div class="about-lede reveal">
+        <p>ISMT College was founded to close the distance between a Nepali classroom and an internationally recognised qualification. Rather than sending students abroad, we brought the degree here — validated by UK awarding bodies, taught by faculty who know the local job market, and priced for a Nepali household.</p>
+        <p>Every course is built around the same question: what will make a graduate genuinely useful to an employer in eighteen months? That shapes our labs, our placement network, and the way modules are sequenced.</p>
+        <a href="#" class="btn btn-gold" style="margin-top:8px;">Read Our Full Story</a>
+      </div>
+      <div class="why-list reveal">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <h4>A degree the world recognises</h4>
+            <p>Every programme is awarded by a UK institution — the certificate reads the same as it would in Sunderland.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <h4>Credit transfer, if plans change</h4>
+            <p>Modules carry recognised credit weight, giving students a path to transfer or continue study abroad.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <h4>Faculty who've worked the industry</h4>
+            <p>Lecturers pair academic training with time spent in the sectors students are entering.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div>
+            <h4>A placement desk, not just a career day</h4>
+            <p>Ongoing partnerships with Kathmandu employers turn final-year study into first-year employment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="wrap stats-grid reveal">
+    <div class="stat"><div class="n">2011</div><div class="l">College Founded</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">UK Awarding Bodies</div></div>
+    <div class="stat"><div class="n">1,500+</div><div class="l">Students Enrolled</div></div>
+    <div class="stat"><div class="n">10+</div><div class="l">Placement Partners</div></div>
+  </div>
+</div>
+
+<!-- PARTNERS -->
+<section class="partners wrap" id="partners">
+  <div class="sec-head reveal">
+    <h2>Who awards the degree</h2>
+    <p>ISMT delivers the teaching; these institutions set the standard and issue the qualification.</p>
+  </div>
+  <div class="partner-cards reveal">
+    <div class="partner-card">
+      <div class="seal">US</div>
+      <h3>University of Sunderland, UK</h3>
+      <span class="role">Undergraduate Awarding Partner</span>
+      <p>A long-established UK university delivering bachelor's degrees through ISMT across engineering, business and hospitality management.</p>
+      <a href="https://www.sunderland.ac.uk/" class="link" target="_blank" rel="noopener">sunderland.ac.uk ↗</a>
+    </div>
+    <div class="partner-card">
+      <div class="seal">PE</div>
+      <h3>Pearson Edexcel</h3>
+      <span class="role">Postgraduate Awarding Partner</span>
+      <p>A globally recognised UK awarding body, setting the standard for ISMT's MBA and MSc Computing qualifications.</p>
+      <a href="https://qualifications.pearson.com/en/about-us/qualification-brands/edexcel.html" class="link" target="_blank" rel="noopener">pearson.com ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials wrap">
+  <div class="sec-head reveal">
+    <h2>What graduates say</h2>
+    <p>First-hand accounts from students who came through the programme.</p>
+  </div>
+  <div class="t-scroll reveal">
+    <div class="t-card">
+      <p class="t-quote">The lecturers pushed us past the syllabus — group projects felt like real client work, not assignments.</p>
+      <div class="t-person">
+        <div class="t-avatar">SS</div>
+        <div><div class="p-name">Susmita Singh</div><div class="p-role">BBA Graduate</div></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <p class="t-quote">Knowing my credits could transfer abroad made the decision to start here an easy one.</p>
+      <div class="t-person">
+        <div class="t-avatar">GA</div>
+        <div><div class="p-name">Grishma Amatya</div><div class="p-role">BSc IT Graduate</div></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <p class="t-quote">The security labs were the reason I picked ISMT over anywhere else in Kathmandu.</p>
+      <div class="t-person">
+        <div class="t-avatar">RR</div>
+        <div><div class="p-name">Reyon Rai</div><div class="p-role">Cyber Security Graduate</div></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <p class="t-quote">I had an internship lined up before my final semester even started, through the placement desk.</p>
+      <div class="t-person">
+        <div class="t-avatar">SM</div>
+        <div><div class="p-name">Suman Mahato</div><div class="p-role">BHM Graduate</div></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <p class="t-quote">It made me a better student, and it prepared me for a career in ways I didn't expect at the time.</p>
+      <div class="t-person">
+        <div class="t-avatar">BU</div>
+        <div><div class="p-name">Bijay Upreti</div><div class="p-role">MBA Graduate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENT -->
+<section class="placement">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Where graduates land</h2>
+      <p>A working relationship with employers across IT, telecom and hospitality — not just a logo wall.</p>
+    </div>
+    <div class="logo-wall reveal">
+      <div class="logo-cell">CloudFactory</div>
+      <div class="logo-cell">F1Soft</div>
+      <div class="logo-cell">LFTechnology</div>
+      <div class="logo-cell">DishHome</div>
+      <div class="logo-cell">Cloud Himalaya</div>
+      <div class="logo-cell">Yantrashala</div>
+      <div class="logo-cell">Lotus Soft</div>
+      <div class="logo-cell">Nepal Payment</div>
+      <div class="logo-cell">Frontline Hospital</div>
+      <div class="logo-cell">SourceCode</div>
+    </div>
+  </div>
+</section>
+
+<!-- INFRASTRUCTURE -->
+<section class="infra wrap" id="infrastructure">
+  <div class="sec-head reveal">
+    <h2>On campus</h2>
+    <p>What a term actually looks like once you're enrolled.</p>
+  </div>
+  <div class="infra-grid reveal">
+    <div class="infra-card">
+      <div class="i-mark mono">FACILITY / 01</div>
+      <h4>Central Location</h4>
+      <p>Main campus sits in Tinkune, Kathmandu — a short ride from most of the valley, with easy access to transit.</p>
+    </div>
+    <div class="infra-card">
+      <div class="i-mark mono">FACILITY / 02</div>
+      <h4>Air-Conditioned Classrooms</h4>
+      <p>Teaching spaces built for year-round comfort, fitted with modern presentation equipment.</p>
+    </div>
+    <div class="infra-card">
+      <div class="i-mark mono">FACILITY / 03</div>
+      <h4>Sports Ground &amp; Parking</h4>
+      <p>On-site ground for futsal and college tournaments, plus dedicated parking for students and staff.</p>
+    </div>
+    <div class="infra-card">
+      <div class="i-mark mono">FACILITY / 04</div>
+      <h4>Equipped IT &amp; Security Labs</h4>
+      <p>Purpose-built labs for networking, forensics and software modules — not shared general-purpose rooms.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUSES -->
+<section class="campuses-sec" id="campuses">
+  <div class="wrap">
+    <div class="eyebrow reveal">Five Locations, One Standard</div>
+    <h2 class="reveal">Find an ISMT campus near you</h2>
+    <div class="campus-grid reveal">
+      <div class="campus-card">
+        <div class="c-city">Kathmandu</div>
+        <div class="c-detail">Tinkune, Gairigaun<br>+977‑1‑4112122 / 4112159<br>info@ismt.edu.np</div>
+      </div>
+      <div class="campus-card">
+        <div class="c-city">Pokhara</div>
+        <div class="c-detail">Pokhara‑15, Annapurna Marg<br>+977‑61‑433826 / 435436<br>pokhara@ismt.edu.np</div>
+      </div>
+      <div class="campus-card">
+        <div class="c-city">Chitwan</div>
+        <div class="c-detail">Bharatpur‑12<br>+977‑56‑515146<br>chitwan@ismt.edu.np</div>
+      </div>
+      <div class="campus-card">
+        <div class="c-city">Biratnagar</div>
+        <div class="c-detail">Biratnagar‑4, Kanchanbari<br>+977‑021‑423141 / 465231<br>biratnagar@ismt.edu.np</div>
+      </div>
+      <div class="campus-card">
+        <div class="c-city">Butwal</div>
+        <div class="c-detail">Janakinagar<br>+977‑71‑437238<br>butwal@ismt.edu.np</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="apply">
+  <div class="wrap">
+    <div class="cta-inner reveal">
+      <div>
+        <h3>Ready to start the application?</h3>
+        <p>Leave your email and an admissions counsellor will walk you through requirements, scholarships and intake dates.</p>
+      </div>
+      <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Request Sent ✓';">
+        <input type="email" placeholder="you@email.com" required>
+        <button type="submit">Request Callback</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="name">ISMT College</div>
+        <p>Founded in 2011 to deliver UK-awarded degrees in management and technology, taught in Nepal, for students headed straight into industry.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Programmes</h5>
+        <a href="#programmes">Computer Systems Engineering</a>
+        <a href="#programmes">Business &amp; Management</a>
+        <a href="#programmes">Tourism &amp; Hospitality</a>
+        <a href="#programmes">Cyber Security</a>
+        <a href="#programmes">MBA</a>
+      </div>
+      <div class="footer-col">
+        <h5>College</h5>
+        <a href="#about">About ISMT</a>
+        <a href="#partners">Awarding Partners</a>
+        <a href="#infrastructure">Campus Facilities</a>
+        <a href="#campuses">Our Campuses</a>
+      </div>
+      <div class="footer-col">
+        <h5>Get in Touch</h5>
+        <a href="tel:+97714112122">+977‑1‑4112122</a>
+        <a href="mailto:info@ismt.edu.np">info@ismt.edu.np</a>
+        <a href="#">Tinkune, Gairigaun, Kathmandu</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 ISMT College. All rights reserved.</div>
+      <div class="socials">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
